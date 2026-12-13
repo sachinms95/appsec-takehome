@@ -1,0 +1,31 @@
+title = "appsec-takehome"
+
+[extend]
+useDefault = true
+# Tuning 1: the generic rule is noisy and overlaps the specific rules.
+disabledRules = ["generic-api-key"]
+
+# Tuning 2: test fixtures hold dummy values on purpose.
+[allowlist]
+description = "Ignore test fixtures"
+paths = ['''(^|/)tests/fixtures/''']
+
+# Demo-only formats, so no real-looking credentials are needed.
+[[rules]]
+id = "demo-cloud-key"
+description = "Demo cloud access key"
+regex = '''DEMOKEY[A-Z0-9]{16}'''
+keywords = ["demokey"]
+
+[[rules]]
+id = "demo-db-password"
+description = "Demo database password"
+regex = '''DEMO_DB_PASSWORD\s*=\s*["']?(demo_pw_[A-Za-z0-9]{16})'''
+secretGroup = 1
+keywords = ["demo_db_password"]
+
+[[rules]]
+id = "demo-api-token"
+description = "Demo API token"
+regex = '''demo_tok_[a-f0-9]{32}'''
+keywords = ["demo_tok_"]

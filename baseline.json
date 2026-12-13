@@ -1,0 +1,14 @@
+[
+  {
+    "ruleId": "demo-api-token",
+    "file": "demo-repo/app/client.js",
+    "secretSha256": "b38aae3ddf922885eb96a74039164ce174e63e64ce811af4753a1675ff59c2fc",
+    "reason": "Accepted demo token"
+  },
+  {
+    "ruleId": "demo-db-password",
+    "file": "demo-repo/app/config.py",
+    "secretSha256": "9d815e955b87bf1728a2e5bc5a1a94efa818d229122ac2bcae9b11bc545cab1c",
+    "reason": "Accepted demo password"
+  }
+]
